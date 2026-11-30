@@ -16,7 +16,7 @@ pick up the next rep, put it down when you're done. The checkboxes are the whole
 ## Progress
 
 <!-- PROGRESS:START -->
-### Overall: 28 / 1522 reps complete — **1.8%**
+### Overall: 31 / 1693 reps complete — **1.8%**
 
 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
@@ -24,12 +24,12 @@ pick up the next rep, put it down when you're done. The checkboxes are the whole
 |---|-------|----------|------|--------|
 | 01 | [Linux & Command-Line Toolcraft](tracks/01-linux-and-toolcraft.md) | `█░░░░░░░░░░░░░░░░░░░`   4.1% | 6/145 | in progress |
 | 02 | [Git](tracks/02-git.md) | `░░░░░░░░░░░░░░░░░░░░`   1.2% | 1/86 | in progress |
-| 03 | [SQL & PostgreSQL](tracks/03-sql-and-postgres.md) | `█░░░░░░░░░░░░░░░░░░░`   4.2% | 12/288 | in progress |
+| 03 | [SQL & PostgreSQL](tracks/03-sql-and-postgres.md) | `█░░░░░░░░░░░░░░░░░░░`   4.9% | 14/288 | in progress |
 | 04 | [Operating Systems](tracks/04-os-internals.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/112 | not started |
 | 05 | [Networking](tracks/05-networking.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/111 | not started |
 | 06 | [Containers, Orchestration & Deployment](tracks/06-containers-and-deploy.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/113 | not started |
 | 07 | [Debugging & Observability](tracks/07-debugging-and-observability.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/96 | not started |
-| 08 | [Algorithms & Data Structures](tracks/08-algorithms-and-dsa.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/110 | not started |
+| 08 | [Algorithms & Data Structures](tracks/08-algorithms-and-dsa.md) | `░░░░░░░░░░░░░░░░░░░░`   0.4% | 1/281 | in progress |
 | 09 | [Distributed Systems & Data Engineering](tracks/09-distributed-systems-and-data.md) | `█░░░░░░░░░░░░░░░░░░░`   4.8% | 9/188 | in progress |
 | 10 | [Capstones](tracks/10-capstones.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/78 | not started |
 | 12 | [Web Engineering](tracks/12-web-engineering.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/195 | not started |
@@ -62,12 +62,17 @@ The honest failure mode of every self-study plan is checking boxes for reading �
 `work/<track>/` holds code, `notes/` holds writeups. If it isn't committed, it didn't
 happen. In a year this directory *is* your evidence, for interviews and for yourself.
 
-**3. Train 2–3 tracks at a time, never all ten.**
-[Track 11](tracks/11-overflow.md) is the exception: it is an inbox for staging, work,
-and random tangents. It does not count toward the overall bar. Do not plan weeks around it.
-See the training blocks below. Tracks have prerequisites, and the order is load-bearing:
-DDIA lands differently after you've run `EXPLAIN` on a real query and watched TCP
-retransmit. That ordering is most of the value of this document.
+**3. Train 2–3 tracks at a time, never all of them.**
+Tracks have prerequisites, and the order is load-bearing: DDIA lands differently after
+you've run `EXPLAIN` on a real query and watched TCP retransmit. That ordering is most of
+the value of this document. See the training blocks below.
+
+Two tracks are special:
+- [Track 08](tracks/08-algorithms-and-dsa.md) is a **daily 30–60 minute stream** running
+  alongside whatever block you're in. It has its own 13 stages, top to bottom. It does not
+  wait for the other tracks.
+- [Track 11](tracks/11-overflow.md) is an inbox for staging, work, and random tangents. It
+  does not count toward the overall bar. Do not plan weeks around it.
 
 **4. Depth beats coverage.**
 One topic understood to the bottom is worth twenty skimmed. When you hit something you
@@ -95,13 +100,14 @@ real failure mode. Missing a week costs nothing. Quitting costs everything.
 | 05 | [Networking](tracks/05-networking.md) | Able to say which of DNS/TCP/TLS/HTTP is actually broken |
 | 06 | [Containers & Deployment](tracks/06-containers-and-deploy.md) | Able to ship and operate, not just build |
 | 07 | [Debugging & Observability](tracks/07-debugging-and-observability.md) | Systematic under pressure — **the 3AM track** |
-| 08 | [Algorithms & Data Structures](tracks/08-algorithms-and-dsa.md) | Sharp, and interview-ready |
+| 08 | [Algorithms & Data Structures](tracks/08-algorithms-and-dsa.md) | Sharp, and interview-ready. 13 stages, NeetCode 150 as the spine |
 | 09 | [Distributed Systems & Data](tracks/09-distributed-systems-and-data.md) | Senior. This is the one that changes your level |
 | 10 | [Capstones](tracks/10-capstones.md) | Able to prove all of the above |
 | 11 | [Overflow](tracks/11-overflow.md) | A log for staging, tickets, and random work — **not scored** |
 | 12 | [Web Engineering](tracks/12-web-engineering.md) | Able to rebuild the JS runtime, React, and auth by hand, and ship the full stack |
 
-Track 11 is only an inbox. Every other track uses four phases:
+Track 11 is only an inbox, and Track 08 is a single linear path of 13 stages (plus a
+"Later" section for after the path is done). Every other track uses four phases:
 
 | Phase | Bodybuilding analogue | What it means here |
 |---|---|---|
@@ -118,16 +124,17 @@ Not dates — **sequence**. Move to the next block when the current one's gate i
 people take four months on Block 1, some take six weeks. Both are fine.
 
 ### Block 1 — Base
-**Tracks 01 (P1–2), 02 (P1–2), 03 (P1), 08 (ongoing)**
+**Tracks 01 (P1–2), 02 (P1–2), 03 (P1), 08 (Stages 1–5)**
 
 Get the hands working. Shell, git's data model, SQL that returns correct answers. Track 08
-starts now and never stops — 3 problems a week, forever.
+starts now as a daily 30–60 minute stream: complexity, hashing, patterns, stacks, binary
+search.
 
 > **Gate:** you can navigate and debug a Linux box over SSH, you can explain what a git
 > commit object contains, and you can write a correct multi-join query with window functions.
 
 ### Block 2 — Build
-**Tracks 03 (P2), 06 (P1–2), 05 (P1–2), 07 (P1–2), 12 (P1–2)**
+**Tracks 03 (P2), 06 (P1–2), 05 (P1–2), 07 (P1–2), 12 (P1–2), 08 (Stages 6–10)**
 
 Build the app that everything else hangs off ([Capstone 1](tracks/10-capstones.md)).
 Containerize it. Understand the network underneath it. Learn to debug it properly.
@@ -137,7 +144,7 @@ Track 12 Phases 1–2 (JS runtime, browser) have no prerequisites, so they fit h
 > and you can explain every packet between your browser and it.
 
 ### Block 3 — Depth
-**Tracks 04 (P0–2), 03 (P3), 01 (P3–4), 02 (P3), 12 (P3)**
+**Tracks 04 (P0–2), 03 (P3), 01 (P3–4), 02 (P3), 12 (P3), 08 (Stages 11–13)**
 
 The heavy block. OSTEP and xv6 in parallel with Postgres internals and indexing. These two
 reinforce each other constantly — page caches, WAL, and fsync are the same ideas at
@@ -165,7 +172,7 @@ Streaming, Spark, Timescale, sharding, CDC, system design. Observability in prod
 > written up with failure modes.
 
 ### Block 6 — Peak
-**Tracks 10, 08 (P4), and the Phase 4 drills everywhere**
+**Tracks 10, 08 ("Later" section: mock interviews, timed sets, maintenance), and the Phase 4 drills everywhere**
 
 Finish the capstones. Interview conditions. Teach it. All the 3AM drills, repeatedly, until
 triage is reflex.
@@ -200,7 +207,7 @@ Four kinds of item appear in the tracks. They're weighted differently on purpose
 ## Repository layout
 
 ```
-winter_is_coming/
+winter-arc/
 ├── README.md              <- you are here: dashboard and training blocks
 ├── LOG.md                 <- weekly training log
 ├── RUNBOOK.md             <- your 3AM triage doc (built up in Track 07 Phase 4)
@@ -221,6 +228,7 @@ winter_is_coming/
 ├── work/                  <- everything you build, per track
 │   ├── 01-linux/
 │   ├── 02-git/
+│   ├── 08-dsa/            <- data structures, tests, and log.md for Track 08
 │   ├── 11-overflow/       <- dumps from staging and one-off experiments
 │   └── ...
 └── notes/                 <- the writeups the tracks ask for
@@ -237,7 +245,7 @@ hard in the right way. Nothing is invented for the sake of having an exercise.
 |---|---|
 | **MIT 6.1810** Operating System Engineering — the xv6 labs | Track 04 |
 | **MIT 6.5840 (6.824)** Distributed Systems — MapReduce, Raft, sharded KV | Track 09 |
-| **MIT 6.006 / 6.046** Algorithms | Track 08 |
+| **NeetCode 150**, **Runestone** (Miller & Ranum), **Erickson** *Algorithms*, **cp-algorithms** | Track 08 |
 | **MIT 6.NULL** The Missing Semester | Tracks 01, 02, 07 |
 | **Harvard CS50** — Speller, Recover, and the memory psets | Track 04 Phase 0 |
 | **Harvard CS50 SQL** | Track 03 Phase 1 |

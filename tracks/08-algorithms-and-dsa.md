@@ -1,8 +1,8 @@
 # Track 08 — Algorithms & Data Structures
 
 > **Muscle group:** the one you train year-round, in small doses, forever.
-> **Prereqs:** a language you're fluent in (Python is fine and is what most people use for this).
-> **Cadence:** this track is **never** done in a block. 3–5 problems a week, every week, for the whole program. It's your daily cardio, not a leg day.
+> **Prereqs:** Python, and a repo called `winter-arc` to put things in.
+> **Cadence:** 30–60 minutes most days. One linear path: 13 stages, top to bottom, no skipping, no side quests. It's your daily cardio, not a leg day.
 
 ## Why this track
 
@@ -10,82 +10,43 @@ Two separate reasons, and it's worth being honest about both:
 
 1. **It genuinely rewires how you think.** Recognizing that a problem is a graph problem, or
    that a computation has an exploitable overlapping-subproblem structure, is a real and
-   transferable skill. Every index, query planner, scheduler, and cache you studied in the
-   other tracks is an algorithm and a data structure. This track is why those made sense.
+   transferable skill. Every index, query planner, scheduler, and cache you will ever meet is
+   an algorithm and a data structure. This track is why those make sense.
 2. **It's the interview filter.** FAANG and FAANG-adjacent interviews test this. Pretending
    otherwise doesn't help you.
 
-The trap is grinding 500 LeetCode problems by pattern-matching and learning nothing. The
-program below is built to avoid that: **theory first, patterns second, volume last.**
+The trap is grinding 500 LeetCode problems by pattern-matching and learning nothing. This
+track is built to avoid that: **read a little, build it with your own hands, then solve
+problems on exactly that structure.** Theory and practice are interleaved in every stage.
+You never finish "all the theory" first.
 
-## Equipment
+## Sources (these four, plus one article — nothing else)
 
 | Resource | Use it for |
 |---|---|
-| **MIT 6.006 Introduction to Algorithms** (OCW, free, full videos + psets) | The main course. Newer version is data-structure-first and excellent. |
-| **MIT 6.046 Design and Analysis of Algorithms** (OCW) | Phase 3. Advanced design paradigms. |
-| **CLRS** (*Introduction to Algorithms*) | Reference, not a read-through. Look things up in it. |
-| **Harvard CS50** weeks 3 & 5 | Gentler entry if 6.006 feels steep; the psets are well built |
-| **Algorithms** — Sedgewick (Princeton, Coursera) | Excellent alternative to 6.006, more implementation-focused |
-| **NeetCode 150** / **Blind 75** | Phase 2–3 pattern drilling |
-| **Competitive Programmer's Handbook** — Laaksonen (free) | Concise reference for techniques |
-| **Grokking the Coding Interview** patterns | Pattern taxonomy |
-| **Codeforces / AtCoder** | Phase 4, if you want real sharpness |
+| **[NeetCode 150](https://neetcode.io/roadmap)** | The problem spine. Every problem below, in NeetCode's roadmap order. |
+| **[Problem Solving with Algorithms and Data Structures using Python](https://runestone.academy/ns/books/published/pythonds3/index.html)** (Miller & Ranum, free on Runestone Academy, 3rd ed.) | Main text for data structures. Cited below as **Runestone**. |
+| **[Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/)** (Jeff Erickson, free PDF, 1st ed. 2019) | Main text for recursion, backtracking, graphs, DP, greedy. Cited below as **Erickson**. |
+| **[cp-algorithms.com](https://cp-algorithms.com/)** | Only for gaps: Disjoint Set Union, binary exponentiation, sieve. |
+| **[A Graphical Introduction to Dynamic Programming](https://avikdas.com/2019/04/15/a-graphical-introduction-to-dynamic-programming.html)** (Avik Das) | The one extra reading, for Stage 12. |
+
+Text over video, on purpose. The only video in the whole path is one NeetCode explanation in Stage 9.
 
 **Rule:** implement every data structure **from scratch, once**, before you use the library
 version in interviews. You are allowed to use the library forever after.
 
----
+**Where things live in `winter-arc`:**
 
-## Phase 1 — Foundation (theory, so patterns aren't memorization)
-
-### Set 1.1 — Complexity
-- [ ] Big-O, Big-Θ, Big-Ω. Say precisely what each means, and stop saying "Big-O" when you mean Θ
-- [ ] Best/average/worst case. Why "average case" needs a stated input distribution
-- [ ] **Amortized analysis** — aggregate, accounting, and potential methods. Why a dynamic array's append is O(1) amortized despite occasional O(n) resizes
-- [ ] Space complexity, and counting recursion stack space (people forget this)
-- [ ] Solving recurrences: the recursion tree method and the **Master Theorem** (all three cases)
-- [ ] **Rep:** derive the complexity of mergesort, quicksort (average and worst), binary search, and DFS from their recurrences. By hand, on paper
-- [ ] **Rep:** write `notes/complexity-reference.md` — a table of every structure and operation you'll use, with time and space for each. Build this yourself; don't copy one
-
-### Set 1.2 — Core data structures (implement each from scratch)
-- [ ] **Dynamic array** — growth factor, amortized append, why 2x (or 1.5x)
-- [ ] **Linked list** — singly, doubly. And a clear-eyed note on why they're rarely the right choice in practice (cache locality)
-- [ ] **Stack** and **queue**. Queue from two stacks. Circular buffer / ring buffer
-- [ ] **Hash table** — hash functions, **collision resolution: chaining vs open addressing (linear probing, robin hood)**, load factor, resizing, and why worst case is O(n)
-- [ ] **Rep:** implement a hash table from scratch with chaining and with open addressing. Benchmark both at load factors 0.5, 0.75, 0.95. Graph it. Then go re-read Track 03's index chapter — this is what a hash index is
-- [ ] **Binary search tree** — insert/delete/search, and why it degenerates to a list
-- [ ] **Balanced BSTs**: AVL (rotations) and **red-black** (know the invariants and why they're weaker but cheaper). Implement one of them fully
-- [ ] **B-tree / B+ tree** — implement one. **This is the single highest-value structure for you** given Track 03: node fanout, why disks want high fanout, leaf-linked B+ trees for range scans
-- [ ] **Rep:** after implementing a B+ tree, write `notes/btree-to-postgres.md` connecting your implementation to what `bt_page_items()` showed you in Track 03 Set 4.2
-- [ ] **Heap / priority queue** — binary heap, sift up/down, heapify in O(n), `heapq`. Then implement a **d-ary heap** and know where a Fibonacci heap matters (and why it rarely does in practice)
-- [ ] **Trie / prefix tree** — and its compressed form (radix tree). Where it beats a hash map
-- [ ] **Union-Find (Disjoint Set Union)** — path compression + union by rank, and the inverse-Ackermann bound
-- [ ] **LRU cache** — hash map + doubly linked list. Then **LFU**. (And connect to the clock-sweep algorithm from Track 03 Set 4.2 and the page replacement policies from Track 04 Set 1.3)
-- [ ] **Bloom filter** — false positives, no false negatives, the math for sizing. Where real systems use it (LSM-trees, CDNs)
-- [ ] **Skip list** — the probabilistic alternative to a balanced tree. Used in Redis sorted sets and LevelDB memtables
-- [ ] **LSM-tree** — memtable + SSTables + compaction. Implement a toy one. (This is DDIA Ch. 3 made concrete — Track 09)
-
-### Set 1.3 — Core algorithms
-- [ ] Sorting: insertion, merge, quick (+ pivot choice and 3-way partitioning), heap, counting, radix, bucket. **Timsort** — what Python and Java actually use and why
-- [ ] Stability, in-place, comparison lower bound Ω(n log n) and why counting sort escapes it
-- [ ] **Rep:** implement mergesort, quicksort, and heapsort. Benchmark on random, sorted, reverse-sorted, and all-duplicate inputs. The results will teach you something no article will
-- [ ] **Binary search** — and its variants: lower bound, upper bound, first true in a monotonic predicate, **binary search on the answer**. Write it once, correctly, with a template you trust, and never fight off-by-ones again
-- [ ] **Rep:** implement binary search 4 ways (find, lower_bound, upper_bound, search-on-answer) and add a property-based test with `hypothesis` comparing against a brute-force reference
-- [ ] Graph representations: adjacency list vs matrix, and when each wins
-- [ ] **BFS** — shortest path in unweighted graphs, level-order, multi-source BFS, 0-1 BFS
-- [ ] **DFS** — recursive and iterative, discovery/finish times, cycle detection in directed and undirected graphs
-- [ ] **Topological sort** — Kahn's algorithm and DFS-based. Cycle detection as a byproduct. (Your build system, your Airflow DAG, your Spark stages — all this)
-- [ ] **Dijkstra** (and why it fails on negative edges), **Bellman-Ford** (and negative cycle detection), **Floyd-Warshall**, **A\***
-- [ ] MST: **Kruskal** (with union-find) and **Prim**
-- [ ] Connected components, strongly connected components (Kosaraju or Tarjan), bipartite checking
-- [ ] MIT 6.006 problem sets — do them. They are better than LeetCode for building the foundation
+- Code → `work/08-dsa/` (one file per structure, plus a `test_*.py` next to it. Test against the library version on random input.)
+- Notes → `notes/` (short, in your own words. If you can't write it, you don't know it yet.)
+- Log → `work/08-dsa/log.md` (one line per problem. See The Method.)
 
 ---
 
-## Phase 2 — Volume (patterns and deliberate practice)
+## The Method
 
-**Method that actually works — follow it:**
+Applies from day one, to every problem in every stage.
+
 1. Read the problem. Restate it in your own words. State the constraints out loud.
 2. **Think for 20–30 minutes before looking at anything.** Brute force first, then optimize.
 3. If stuck past 30 min: read the *hint* only, not the solution. Another 15 min.
@@ -93,109 +54,548 @@ version in interviews. You are allowed to use the library forever after.
 5. Log the problem in `work/08-dsa/log.md`: pattern, what you missed, the key insight.
 6. **Re-solve every problem you failed after 7 days, and again after 30.** Spaced repetition is the whole trick.
 
-### Set 2.1 — The patterns (work through NeetCode 150 organized this way)
-- [ ] **Two pointers** — sorted arrays, opposite ends, fast/slow (cycle detection)
-- [ ] **Sliding window** — fixed and variable size, with a hashmap for counts
-- [ ] **Prefix sums** and difference arrays. 2D prefix sums
-- [ ] **Binary search on the answer** — "minimize the maximum," "can we do it in K?"
-- [ ] **Hashing** — frequency maps, seen-sets, grouping, complement lookups
-- [ ] **Stack patterns** — monotonic stack (next greater element, largest rectangle in histogram), parentheses, expression evaluation
-- [ ] **Heap patterns** — top-K, merge K sorted, median from a stream (two heaps), scheduling
-- [ ] **Intervals** — merge, insert, sweep line, meeting rooms
-- [ ] **Linked list** — reversal, cycle detection, merge, reorder, LRU
-- [ ] **Trees** — traversals (all four), BST properties, LCA, diameter, path sums, serialize/deserialize, tree DP
-- [ ] **Tries** — word search, autocomplete, prefix matching
-- [ ] **Graphs** — BFS/DFS on grids, islands, topological sort problems, shortest path, union-find problems
-- [ ] **Backtracking** — subsets, permutations, combinations, N-queens, sudoku, word search. **Learn the one template and the pruning discipline**
-- [ ] **Greedy** — and, crucially, **how to prove a greedy choice is correct** (exchange argument). Most people use greedy by feel and get burned
-- [ ] **Bit manipulation** — XOR tricks, masks, subsets via bitmask, `n & (n-1)`
-- [ ] **Math** — GCD/LCM, modular arithmetic, primes/sieve, fast exponentiation, combinatorics
+A log line looks like this:
 
-### Set 2.2 — Dynamic programming (its own set, because it's the wall)
+```
+2026-12-03 | Group Anagrams | hashing | FAILED -> sorted key vs count-tuple key | re-solve: 12-10, 01-02
+```
+
+Before coding any solution, state its time and space complexity out loud. After coding, check you were right.
+
+## Pacing
+
+- 30–60 minutes most days. Consistency beats intensity.
+- Roughly **3–5 months** for all 13 stages.
+- **If a stage drags past two weeks, move on and come back later.** Stages build on each other loosely, not tightly. A stuck stage costs more than a skipped one.
+- Missed a week? Nothing breaks. Pick up the next unchecked box.
+
+---
+
+## Track Core DSA check box
+
+One box per stage. Tick it only when every box inside that stage is ticked.
+
+- [ ] Stage 1 — Complexity
+- [ ] Stage 2 — Hashing
+- [ ] Stage 3 — Two pointers & sliding window
+- [ ] Stage 4 — Stacks & queues
+- [ ] Stage 5 — Binary search
+- [ ] Stage 6 — Linked lists
+- [ ] Stage 7 — Recursion & trees
+- [ ] Stage 8 — Heaps
+- [ ] Stage 9 — Tries
+- [ ] Stage 10 — Backtracking
+- [ ] Stage 11 — Graphs
+- [ ] Stage 12 — Dynamic programming
+- [ ] Stage 13 — The rest (greedy, intervals, bits, math)
+
+---
+
+## Stage 1 — Complexity
+
+> Learn to count before you try to be fast. Everything after this is "what does it cost?"
+
+### Read
+- [x] [Runestone ch. 2, "Algorithm Analysis"](https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/toctree.html) — §2.2 to §2.7 (What Is Algorithm Analysis, Big O Notation, the anagram example, Performance of Python Data Structures, Lists, Dictionaries)
+- [ ] Big-O, Big-Θ, Big-Ω. Say precisely what each means, and stop saying "Big-O" when you mean Θ
+- [ ] Best/average/worst case. Why "average case" needs a stated input distribution
+- [ ] **Space complexity and recursion stack space.** People forget this one. Read Runestone §4.6, "Stack Frames: Implementing Recursion", for this item only
+- [ ] **Amortized analysis** — aggregate, accounting, and potential methods. Read Erickson's lecture note [*Amortized Analysis*](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf) (it lives on the same site as the book; Runestone doesn't cover it). Be able to say why a dynamic array's append is O(1) amortized despite occasional O(n) resizes
+
+### Build
+- [ ] **Rep:** dynamic array from scratch in `work/08-dsa/dynamic_array.py`. Back it with a fixed-size `[None] * capacity` list and never call `.append()` on it. Support `append`, `get`, `set`, `pop`, `insert`, and automatic growth
+- [ ] **Rep:** count element copies across n appends with growth factor 2 and with 1.5. Print the totals. Explain from your numbers why a geometric factor gives amortized O(1)
+- [ ] **Rep:** write `notes/complexity-reference.md`, a table of every structure and operation you use, with time and space for each. Build it yourself, don't copy one. Start with Python `list`, `dict`, `set` and your dynamic array; add a row each time you build something new in later stages
+
+### Solve — Arrays & Hashing (first half, 4 of 9)
+- [ ] Contains Duplicate (Easy)
+- [ ] Valid Anagram (Easy)
+- [ ] Two Sum (Easy)
+- [ ] Group Anagrams (Medium)
+
+---
+
+## Stage 2 — Hashing
+
+> The most-used structure in your whole career. Know it down to the collision.
+
+### Read
+- [ ] [Runestone ch. 5, "Searching and Sorting"](https://runestone.academy/ns/books/published/pythonds3/SortSearch/Hashing.html) — §5.5 Hashing only (Hash Functions, Collision Resolution, Implementing the Map ADT, Analysis of Hashing)
+- [ ] Be able to explain: collision resolution (chaining vs open addressing / linear probing), load factor, resizing, and why the worst case is O(n)
+
+### Build
+- [ ] **Rep:** hash table with chaining in `work/08-dsa/hash_table.py`: `put`, `get`, `delete`, resize on load factor. Test against Python's `dict` on random operations
+- [ ] **Check:** pass LeetCode "Design HashMap" with your implementation
+- [ ] **Rep:** write `notes/hashing.md`: how your table works, what load factor you resize at and why, what makes a bad hash function
+
+### Solve — Arrays & Hashing (second half, 5 of 9)
+- [ ] Top K Frequent Elements (Medium)
+- [ ] Product of Array Except Self (Medium)
+- [ ] Valid Sudoku (Medium)
+- [ ] Encode and Decode Strings (Medium)
+- [ ] Longest Consecutive Sequence (Medium)
+
+---
+
+## Stage 3 — Two pointers & sliding window
+
+> Pure patterns. Nothing to build, so the log is your notebook.
+
+### Read
+*None. Patterns only. Lean on The Method.*
+
+### Build
+*None.*
+
+### Solve — Two Pointers (5)
+- [ ] Valid Palindrome (Easy)
+- [ ] Two Sum II – Input Array Is Sorted (Medium)
+- [ ] 3Sum (Medium)
+- [ ] Container With Most Water (Medium)
+- [ ] Trapping Rain Water (Hard)
+
+### Solve — Sliding Window (6)
+- [ ] Best Time to Buy and Sell Stock (Easy)
+- [ ] Longest Substring Without Repeating Characters (Medium)
+- [ ] Longest Repeating Character Replacement (Medium)
+- [ ] Permutation in String (Medium)
+- [ ] Minimum Window Substring (Hard)
+- [ ] Sliding Window Maximum (Hard)
+
+---
+
+## Stage 4 — Stacks & queues
+
+> Linear structures with rules. The rule is the whole point.
+
+### Read
+- [ ] [Runestone ch. 3, "Basic Data Structures"](https://runestone.academy/ns/books/published/pythonds3/BasicDS/toctree.html) — §3.2 to §3.12 (linear structures, stacks, balanced parentheses, infix/postfix, queues) and §3.15 to §3.18 (deques, palindrome checker). Skip the Hot Potato and Printing Tasks simulations (§3.13–3.14) unless you want the fun
+
+### Build
+- [ ] **Rep:** stack in `work/08-dsa/stack.py`
+- [ ] **Rep:** queue built from two stacks. State the amortized cost of `dequeue` and why
+- [ ] **Rep:** ring buffer (fixed-capacity circular queue). Get the full-vs-empty ambiguity right
+- [ ] **Check:** pass LeetCode "Implement Queue using Stacks"
+- [ ] **Check:** pass LeetCode "Design Circular Queue"
+- [ ] **Rep:** write `notes/stacks-and-queues.md`: what each is for, and the invariant that makes a monotonic stack work
+
+### Solve — Stack (7)
+- [ ] Valid Parentheses (Easy)
+- [ ] Min Stack (Medium)
+- [ ] Evaluate Reverse Polish Notation (Medium)
+- [ ] Generate Parentheses (Medium)
+- [ ] Daily Temperatures (Medium)
+- [ ] Car Fleet (Medium)
+- [ ] Largest Rectangle in Histogram (Hard)
+
+---
+
+## Stage 5 — Binary search
+
+> Write it once, correctly, with a template you trust, and never fight off-by-ones again.
+
+### Read
+- [ ] [Runestone ch. 5, "Searching and Sorting"](https://runestone.academy/ns/books/published/pythonds3/SortSearch/TheBinarySearch.html) — §5.4 The Binary Search (and its analysis)
+- [ ] Understand binary search as "find the first index where a monotonic predicate flips to true". Every variant below is that one idea
+
+### Build
+- [ ] **Rep:** implement 4 variants in `work/08-dsa/binary_search.py`: **find**, **lower_bound**, **upper_bound**, and **search-on-the-answer** ("minimum value for which `can_do(x)` is true")
+- [ ] **Rep:** add a property-based test with `hypothesis` comparing each variant against a brute-force reference (and against `bisect`)
+- [ ] **Rep:** write `notes/binary-search.md`: your one template, its loop invariant, and why it terminates
+
+### Solve — Binary Search (7)
+- [ ] Binary Search (Easy)
+- [ ] Search a 2D Matrix (Medium)
+- [ ] Koko Eating Bananas (Medium)
+- [ ] Find Minimum in Rotated Sorted Array (Medium)
+- [ ] Search in Rotated Sorted Array (Medium)
+- [ ] Time Based Key-Value Store (Medium)
+- [ ] Median of Two Sorted Arrays (Hard)
+
+---
+
+## Stage 6 — Linked lists
+
+> Pointer surgery. Rarely the right choice in production. Great for learning to hold references in your head.
+
+### Read
+- [ ] [Runestone ch. 3, "Basic Data Structures"](https://runestone.academy/ns/books/published/pythonds3/BasicDS/Lists.html) — §3.19 to §3.23 (Lists, the Unordered List ADT, Implementing an Unordered List: Linked Lists, the Ordered List ADT, Analysis of Linked Lists)
+
+### Build
+- [ ] **Rep:** singly linked list in `work/08-dsa/linked_list.py`
+- [ ] **Rep:** doubly linked list (with head and tail sentinels)
+- [ ] **Rep:** LRU cache from a hash map plus your doubly linked list. `get` and `put` must both be O(1)
+- [ ] **Check:** pass LeetCode "Design Linked List"
+- [ ] **Check:** pass LeetCode "LRU Cache" (it's also in the Solve list below. Submit once, tick both)
+- [ ] **Rep:** write `notes/linked-lists.md`, including a clear-eyed note on why linked lists are rarely the right choice in practice (cache locality), and why the LRU cache needs *doubly* linked
+
+### Solve — Linked List (11)
+- [ ] Reverse Linked List (Easy)
+- [ ] Merge Two Sorted Lists (Easy)
+- [ ] Reorder List (Medium)
+- [ ] Remove Nth Node From End of List (Medium)
+- [ ] Copy List With Random Pointer (Medium)
+- [ ] Add Two Numbers (Medium)
+- [ ] Linked List Cycle (Easy)
+- [ ] Find the Duplicate Number (Medium)
+- [ ] LRU Cache (Medium)
+- [ ] Merge K Sorted Lists (Hard)
+- [ ] Reverse Nodes in k-Group (Hard)
+
+---
+
+## Stage 7 — Recursion & trees
+
+> Recursion is how you think about trees. Trees are how you think about almost everything else.
+
+### Read
+- [ ] [Erickson ch. 1, "Recursion"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf)
+- [ ] [Runestone ch. 6, "Trees and Tree Algorithms"](https://runestone.academy/ns/books/published/pythonds3/Trees/toctree.html) — §6.2 to §6.8 (examples, vocabulary, implementation, nodes and references, tree traversals) and §6.12 to §6.15 (Binary Search Trees, operations, implementation, analysis). Skip §6.9–6.11 (heaps, next stage) and §6.16–6.18 (AVL, see Later)
+
+### Build
+- [ ] **Rep:** binary search tree in `work/08-dsa/bst.py`: `insert`, `search`, `delete` (all three delete cases)
+- [ ] **Rep:** all four traversals: preorder, inorder, postorder, level-order. Each recursive and iterative (except level-order, which is naturally iterative)
+- [ ] **Rep:** write `notes/trees.md`: why a BST degenerates into a linked list, and what recursion depth costs you in stack space
+
+### Solve — Trees (15)
+- [ ] Invert Binary Tree (Easy)
+- [ ] Maximum Depth of Binary Tree (Easy)
+- [ ] Diameter of Binary Tree (Easy)
+- [ ] Balanced Binary Tree (Easy)
+- [ ] Same Tree (Easy)
+- [ ] Subtree of Another Tree (Easy)
+- [ ] Lowest Common Ancestor of a Binary Search Tree (Medium)
+- [ ] Binary Tree Level Order Traversal (Medium)
+- [ ] Binary Tree Right Side View (Medium)
+- [ ] Count Good Nodes in Binary Tree (Medium)
+- [ ] Validate Binary Search Tree (Medium)
+- [ ] Kth Smallest Element in a BST (Medium)
+- [ ] Construct Binary Tree from Preorder and Inorder Traversal (Medium)
+- [ ] Binary Tree Maximum Path Sum (Hard)
+- [ ] Serialize and Deserialize Binary Tree (Hard)
+
+---
+
+## Stage 8 — Heaps
+
+> The structure behind "give me the top K" and "what's next?".
+
+### Read
+- [ ] [Runestone ch. 6, "Trees and Tree Algorithms"](https://runestone.academy/ns/books/published/pythonds3/Trees/PriorityQueueswithBinaryHeaps.html) — §6.9 to §6.11 (Priority Queues with Binary Heaps, Binary Heap Operations, Binary Heap Implementation)
+
+### Build
+- [ ] **Rep:** binary min-heap in `work/08-dsa/heap.py` on a plain list: `push`, `pop`, `peek`, sift-up, sift-down, and `heapify` in O(n)
+- [ ] **Rep:** test it against `heapq` with random push/pop sequences. Both must return the same values in the same order
+- [ ] **Rep:** write `notes/heaps.md`: why `heapify` is O(n) and not O(n log n)
+
+### Solve — Heap / Priority Queue (7)
+- [ ] Kth Largest Element in a Stream (Easy)
+- [ ] Last Stone Weight (Easy)
+- [ ] K Closest Points to Origin (Medium)
+- [ ] Kth Largest Element in an Array (Medium)
+- [ ] Task Scheduler (Medium)
+- [ ] Design Twitter (Medium)
+- [ ] Find Median from Data Stream (Hard)
+
+---
+
+## Stage 9 — Tries
+
+> A tree where the path *is* the key.
+
+### Read
+- [ ] Watch NeetCode's explanation of "Implement Trie (Prefix Tree)" (linked from that problem on neetcode.io). The one video in this track
+
+### Build
+- [ ] **Rep:** trie in `work/08-dsa/trie.py`: `insert`, `search`, `starts_with`
+- [ ] **Rep:** write `notes/tries.md`: where a trie beats a hash map (and where it loses)
+
+### Solve — Tries (3)
+- [ ] Implement Trie (Prefix Tree) (Medium)
+- [ ] Design Add and Search Words Data Structure (Medium)
+- [ ] Word Search II (Hard)
+
+---
+
+## Stage 10 — Backtracking
+
+> Search the space of choices, and cut branches early.
+
+### Read
+- [ ] [Erickson ch. 2, "Backtracking"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/02-backtracking.pdf)
+- [ ] Learn **the one template** (choose, explore, un-choose) and the **pruning discipline**. Write both from memory in your log before the first problem
+
+### Build
+*None.*
+
+### Solve — Backtracking (9)
+- [ ] Subsets (Medium)
+- [ ] Combination Sum (Medium)
+- [ ] Permutations (Medium)
+- [ ] Subsets II (Medium)
+- [ ] Combination Sum II (Medium)
+- [ ] Word Search (Medium)
+- [ ] Palindrome Partitioning (Medium)
+- [ ] Letter Combinations of a Phone Number (Medium)
+- [ ] N-Queens (Hard)
+
+---
+
+## Stage 11 — Graphs
+
+> Most "hard" problems are graph problems wearing a costume.
+
+### Read
+- [ ] [Erickson ch. 5, "Basic Graph Algorithms"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf)
+- [ ] [Erickson ch. 6, "Depth-First Search"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf)
+- [ ] [cp-algorithms, "Disjoint Set Union"](https://cp-algorithms.com/data_structures/disjoint_set_union.html)
+- [ ] Be able to say when adjacency list beats adjacency matrix, and BFS vs DFS for a given problem
+
+### Build
+- [ ] **Rep:** union-find (disjoint set union) in `work/08-dsa/union_find.py` with **path compression + union by rank (or size)**
+- [ ] **Rep:** write `notes/union-find.md`: what each optimization buys, and the inverse-Ackermann bound in one sentence
+
+### Solve — Graphs (13)
+- [ ] Number of Islands (Medium)
+- [ ] Clone Graph (Medium)
+- [ ] Max Area of Island (Medium)
+- [ ] Pacific Atlantic Water Flow (Medium)
+- [ ] Surrounded Regions (Medium)
+- [ ] Rotting Oranges (Medium)
+- [ ] Walls and Gates (Medium)
+- [ ] Course Schedule (Medium)
+- [ ] Course Schedule II (Medium)
+- [ ] Redundant Connection (Medium)
+- [ ] Number of Connected Components in an Undirected Graph (Medium)
+- [ ] Graph Valid Tree (Medium)
+- [ ] Word Ladder (Hard)
+
+### Solve — Advanced Graphs (6)
+Read these two chapters first, then solve.
+- [ ] [Erickson ch. 7, "Minimum Spanning Trees"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf)
+- [ ] [Erickson ch. 8, "Shortest Paths"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf)
+- [ ] Reconstruct Itinerary (Hard)
+- [ ] Min Cost to Connect All Points (Medium)
+- [ ] Network Delay Time (Medium)
+- [ ] Swim in Rising Water (Hard)
+- [ ] Alien Dictionary (Hard)
+- [ ] Cheapest Flights Within K Stops (Medium)
+
+---
+
+## Stage 12 — Dynamic programming
+
+> The wall. Here it becomes a procedure you execute instead.
+
+### Read
+- [ ] [Avik Das, "A Graphical Introduction to Dynamic Programming"](https://avikdas.com/2019/04/15/a-graphical-introduction-to-dynamic-programming.html)
+- [ ] [Erickson ch. 3, "Dynamic Programming"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf)
 - [ ] The two ingredients: **optimal substructure** + **overlapping subproblems**. Verify both before reaching for DP
 - [ ] The procedure: define the state → write the recurrence → identify base cases → decide memo (top-down) or tabulation (bottom-up) → optimize space
 - [ ] **Always start top-down recursive + memo.** Convert to bottom-up only if you need to. This is the practical advice that unblocks most people
-- [ ] 1D DP: climbing stairs, house robber, decode ways, word break, LIS (both O(n²) and the O(n log n) patience-sorting version)
-- [ ] 2D DP: grid paths, edit distance, LCS, longest palindromic substring, regex matching
-- [ ] Knapsack family: 0/1, unbounded, subset sum, partition equal subset, coin change (both variants). **Know why the loop order differs between 0/1 and unbounded** — this is the real test
-- [ ] Interval DP: burst balloons, matrix chain multiplication
-- [ ] Tree DP, bitmask DP, digit DP (the last only if you're going for competitive)
-- [ ] State-machine DP: stock-trading problems as a family (I, II, III, IV, with cooldown, with fee — all one framework)
-- [ ] **Rep:** solve 25 DP problems. Then write `notes/dp-framework.md` — your own procedure for attacking an unseen DP problem
-- [ ] MIT 6.006 has four full DP lectures. Watch all four
 
-### Set 2.3 — Volume targets
-Quality over quantity, but volume is still required. Track these in `work/08-dsa/log.md`.
-- [ ] 25 Easy (get fast and clean; these should take <15 min each)
-- [ ] 75 Medium (this is the interview band — most of your time goes here)
-- [ ] 25 Hard (for the ceiling; you don't need to be fast, you need to not panic)
-- [ ] Complete **NeetCode 150**
-- [ ] Re-solve every failed problem at +7 days and +30 days
+### Build
+- [ ] **Rep:** write a first draft of `notes/dp-framework.md`: your own procedure for attacking an unseen DP problem, in your own words, from the two readings
+- [ ] **Rep:** hand-solve Fibonacci and Climbing Stairs three ways: plain recursion, memoized, tabulated. Count the calls in each
+
+### Solve — 1-D Dynamic Programming (12)
+- [ ] Climbing Stairs (Easy)
+- [ ] Min Cost Climbing Stairs (Easy)
+- [ ] House Robber (Medium)
+- [ ] House Robber II (Medium)
+- [ ] Longest Palindromic Substring (Medium)
+- [ ] Palindromic Substrings (Medium)
+- [ ] Decode Ways (Medium)
+- [ ] Coin Change (Medium)
+- [ ] Maximum Product Subarray (Medium)
+- [ ] Word Break (Medium)
+- [ ] Longest Increasing Subsequence (Medium)
+- [ ] Partition Equal Subset Sum (Medium)
+
+### Solve — 2-D Dynamic Programming (11)
+- [ ] Unique Paths (Medium)
+- [ ] Longest Common Subsequence (Medium)
+- [ ] Best Time to Buy and Sell Stock With Cooldown (Medium)
+- [ ] Coin Change II (Medium)
+- [ ] Target Sum (Medium)
+- [ ] Interleaving String (Medium)
+- [ ] Longest Increasing Path in a Matrix (Hard)
+- [ ] Distinct Subsequences (Hard)
+- [ ] Edit Distance (Medium)
+- [ ] Burst Balloons (Hard)
+- [ ] Regular Expression Matching (Hard)
+
+### Close out
+- [ ] **Know why the loop order differs between 0/1 knapsack and unbounded knapsack.** This is the real test. Use Partition Equal Subset Sum (0/1) vs Coin Change II (unbounded) to demonstrate it
+- [ ] **Rep:** revise `notes/dp-framework.md` now that you have 23 problems behind you: add the problem shapes you got wrong, and the state-machine pattern from the stock-with-cooldown problem
 
 ---
 
-## Phase 3 — Strength (advanced design and the harder course)
+## Stage 13 — The rest
 
-### Set 3.1 — MIT 6.046 design paradigms
-- [ ] **Divide and conquer** — the master theorem revisited, Karatsuba multiplication, closest pair of points, FFT (conceptually)
-- [ ] **Randomized algorithms** — randomized quicksort, hashing (universal hashing), Monte Carlo vs Las Vegas, reservoir sampling
-- [ ] **Amortized analysis** applied — splay trees, dynamic tables
-- [ ] **Network flow** — max-flow/min-cut, Ford-Fulkerson, Edmonds-Karp, Dinic's. Bipartite matching as a flow problem. **Learning to *reduce* a problem to max-flow is the real skill here**
-- [ ] **Linear programming** conceptually, and duality
-- [ ] **NP-completeness** — P vs NP, reductions, SAT, and the canonical NP-complete problems. **What you do when your problem is NP-hard**: approximation algorithms, heuristics, exact solvers on small inputs, or changing the problem
-- [ ] **Rep:** prove one problem NP-complete by reduction. Once is enough, but do it once
-- [ ] Approximation algorithms: vertex cover 2-approx, set cover greedy log-n
+> Greedy, intervals, bits, math. Smaller sections, mixed bag, finish line.
 
-### Set 3.2 — Algorithms in the systems you're studying
-This set is what makes this track *not* interview-prep-shaped. Write each up in `notes/algorithms-in-the-wild.md`.
-- [ ] **B+ trees** in Postgres indexes → you implemented one in Set 1.2
-- [ ] **LSM-trees** in RocksDB/Cassandra → DDIA Ch. 3
-- [ ] **Consistent hashing** in shard routing, caches, DynamoDB → implement it with virtual nodes
-- [ ] **HyperLogLog** for cardinality estimation → why `COUNT(DISTINCT)` is expensive and how approximation works
+### Read
+- [ ] [Erickson ch. 4, "Greedy Algorithms"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf)
+- [ ] **How to prove a greedy choice is correct (the exchange argument).** Most people use greedy by feel and get burned. Prove it for at least two problems below, in your log
+
+### Build
+*None.*
+
+### Solve — Greedy (8)
+- [ ] Maximum Subarray (Medium)
+- [ ] Jump Game (Medium)
+- [ ] Jump Game II (Medium)
+- [ ] Gas Station (Medium)
+- [ ] Hand of Straights (Medium)
+- [ ] Merge Triplets to Form Target Triplet (Medium)
+- [ ] Partition Labels (Medium)
+- [ ] Valid Parenthesis String (Medium)
+
+### Solve — Intervals (6)
+- [ ] Insert Interval (Medium)
+- [ ] Merge Intervals (Medium)
+- [ ] Non-overlapping Intervals (Medium)
+- [ ] Meeting Rooms (Easy)
+- [ ] Meeting Rooms II (Medium)
+- [ ] Minimum Interval to Include Each Query (Hard)
+
+### Solve — Bit Manipulation (7)
+Know cold before you start: XOR tricks, masks, `n & (n - 1)`, subsets via bitmask.
+- [ ] Single Number (Easy)
+- [ ] Number of 1 Bits (Easy)
+- [ ] Counting Bits (Easy)
+- [ ] Reverse Bits (Easy)
+- [ ] Missing Number (Easy)
+- [ ] Sum of Two Integers (Medium)
+- [ ] Reverse Integer (Medium)
+
+### Solve — Math & Geometry (8)
+Read these two first, then solve. Know cold: GCD/LCM, modular arithmetic, fast exponentiation, primes.
+- [ ] [cp-algorithms, "Binary Exponentiation"](https://cp-algorithms.com/algebra/binary-exp.html)
+- [ ] [cp-algorithms, "Sieve of Eratosthenes"](https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html)
+- [ ] Rotate Image (Medium)
+- [ ] Spiral Matrix (Medium)
+- [ ] Set Matrix Zeroes (Medium)
+- [ ] Happy Number (Easy)
+- [ ] Plus One (Easy)
+- [ ] Pow(x, n) (Medium)
+- [ ] Multiply Strings (Medium)
+- [ ] Detect Squares (Medium)
+
+---
+
+## Later (after stage 13)
+
+Everything below is real and worth doing. None of it is on the main path. Come here only
+when Stage 13 is ticked. These items fall outside the four-source rule, so when you reach
+one, pick a single text for it and stick to it.
+
+### More data structures (implement each from scratch)
+- [ ] **Balanced BSTs**: AVL (rotations) and **red-black** (know the invariants and why they're weaker but cheaper). Implement one of them fully. (Runestone §6.16–6.18 covers AVL)
+- [ ] **d-ary heap**, and know where a Fibonacci heap matters (and why it rarely does in practice)
+- [ ] **Radix tree** (compressed trie)
+- [ ] **LFU cache**, after your LRU
+- [ ] **Skip list**: the probabilistic alternative to a balanced tree
+- [ ] **Bloom filter**: false positives, no false negatives, the math for sizing
+- [ ] **B-tree / B+ tree**: node fanout, why disks want high fanout, leaf-linked B+ trees for range scans. Implement one
+- [ ] **LSM-tree**: memtable + SSTables + compaction. Implement a toy one
+
+### Sorting and hashing, measured
+- [ ] **Rep:** implement mergesort, quicksort (with a sane pivot choice and 3-way partitioning), and heapsort. Benchmark on random, sorted, reverse-sorted, and all-duplicate inputs
+- [ ] Know the rest of the sorting zoo: insertion, counting, radix, bucket, and **Timsort** (what Python actually uses and why). Stability, in-place, and the Ω(n log n) comparison lower bound
+- [ ] **Rep:** hash table with open addressing (linear probing). Benchmark it against your chained table at load factors 0.5, 0.75, 0.95 and graph it
+
+### Theory deferred from Stage 1
+- [ ] Solve recurrences with the recursion-tree method and the **Master Theorem** (all three cases)
+- [ ] **Rep:** derive the complexity of mergesort, quicksort (average and worst), binary search, and DFS from their recurrences. By hand, on paper
+
+### Graph algorithms from scratch
+- [ ] **Rep:** BFS (incl. multi-source and 0-1 BFS), DFS (recursive and iterative), topological sort (Kahn's and DFS-based)
+- [ ] **Rep:** Dijkstra (and why it fails on negative edges), Bellman-Ford (and negative cycle detection), Floyd-Warshall, A\*
+- [ ] **Rep:** Kruskal (with your union-find) and Prim
+- [ ] Strongly connected components (Kosaraju or Tarjan), bipartite checking
+
+### Advanced paradigms (all from Erickson)
+- [ ] [Erickson ch. 9, "All-Pairs Shortest Paths"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/09-apsp.pdf)
+- [ ] [Erickson ch. 10, "Maximum Flows & Minimum Cuts"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/10-maxflow.pdf) and [ch. 11, "Applications of Flows and Cuts"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/11-maxflowapps.pdf). Bipartite matching as a flow problem. **Learning to *reduce* a problem to max-flow is the real skill here**
+- [ ] [Erickson ch. 12, "NP-Hardness"](https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf)
+- [ ] **Rep:** prove one problem NP-hard by reduction. Once is enough, but do it once
+- [ ] What you do when your problem is NP-hard: approximation, heuristics, exact solvers on small inputs, or changing the problem
+- [ ] DP beyond NeetCode: interval DP and matrix-chain, tree DP, bitmask DP, and the whole stock-trading family (I, II, III, IV, cooldown, fee) as one state-machine framework
+
+### Algorithms in the wild
+Write each up in `notes/algorithms-in-the-wild.md`: what the algorithm is, what problem it solves in a real system, and what breaks without it.
+- [ ] **Consistent hashing** for shard routing and caches. Implement it with virtual nodes
+- [ ] **HyperLogLog** for cardinality estimation: why `COUNT(DISTINCT)` is expensive and how approximation works
 - [ ] **Count-Min Sketch** for heavy hitters
-- [ ] **Merkle trees** in git (you built this in Track 02!), Dynamo anti-entropy, blockchains
-- [ ] **Bloom filters** in LSM-tree read paths and CDN caches
-- [ ] **Raft/Paxos** as distributed consensus algorithms → Track 09
-- [ ] **Clock sweep / LRU** in the Postgres buffer manager and OS page cache
-- [ ] **Topological sort** in build systems, task schedulers, Spark DAGs, and query plans
-- [ ] **Dynamic programming** in the Postgres join order optimizer (System-R style) — read about it, then look at a plan differently
+- [ ] **Merkle trees** in version control and anti-entropy
+- [ ] **Bloom filters** in storage read paths and CDN caches
+- [ ] **LRU / clock-sweep** page replacement in buffer caches
+- [ ] **Topological sort** in build systems, task schedulers, and job DAGs
+- [ ] **Dynamic programming** in query-optimizer join ordering
 - [ ] **Rate limiting algorithms**: token bucket, leaky bucket, sliding window log, sliding window counter. Implement all four
-- [ ] **CRDTs** for collaborative editing → Track 09 (your Google Docs question)
 
-### Set 3.3 — Code quality under pressure
+### Code quality under pressure
 - [ ] Write solutions that are **readable**: meaningful names, early returns, no cleverness for its own sake
 - [ ] Always state the complexity out loud before coding, and verify after
-- [ ] **Test your own code before saying "done"** — happy path, empty input, single element, duplicates, negatives, overflow, max constraints
+- [ ] **Test your own code before saying "done"**: happy path, empty input, single element, duplicates, negatives, overflow, max constraints
 - [ ] **Rep:** record yourself solving a Medium, out loud, in 35 minutes, with no IDE autocomplete. Watch it back. This is uncomfortable and extremely effective
 
----
-
-## Phase 4 — Peak (interview conditions)
-
-### Set 4.1 — Mock interviews
+### Interview conditions
 - [ ] 10 mock interviews on **Pramp** / **interviewing.io** / with a peer. Real time pressure, real human, talking the whole time
 - [ ] Practice the frame: clarify → examples → brute force → optimize → **confirm approach before coding** → code → test → complexity
 - [ ] **Practice narrating while coding.** Silent problem solving reads as "stuck" to an interviewer
 - [ ] Practice getting stuck gracefully: state what you've tried, state your hypothesis, ask a targeted question
 - [ ] Practice taking a hint without deflating
-
-### Set 4.2 — Timed sets
 - [ ] 5 sessions of: 2 Mediums in 45 minutes, cold, no hints
 - [ ] 3 sessions of: 1 Hard in 45 minutes
-- [ ] Weekly contest on LeetCode or Codeforces Div 3/4 — the time pressure is the point
-- [ ] **Rep:** a full mock loop in one day — 4 × 45-minute technical rounds. Measure your degradation across the day. **Stamina is a real and trainable variable**
+- [ ] **Rep:** a full mock loop in one day, 4 × 45-minute technical rounds. Measure your degradation across the day. **Stamina is a real and trainable variable**
 
-### Set 4.3 — Maintenance mode (after Phase 4, forever)
-- [ ] 2–3 problems per week, indefinitely
-- [ ] Revisit `notes/dp-framework.md` and your weak patterns quarterly
-- [ ] One "algorithms in the wild" writeup per month, from something you encountered at work
+### Maintenance mode (forever)
+- [ ] 2–3 problems per week, indefinitely. Keep re-solving from `work/08-dsa/log.md` (+7 and +30 days, then quarterly for anything you still miss)
+- [ ] Revisit `notes/dp-framework.md` and your weakest patterns every quarter
+- [ ] One "algorithms in the wild" writeup per month, from something you ran into at work
 
 ---
 
 ## Exit criteria for Track 08
 
-- [ ] You implemented every core data structure from scratch, including a B+ tree
+- [ ] You implemented every core data structure from scratch
 - [ ] You can solve an unseen Medium in 25 minutes, talking the whole time
 - [ ] DP is a procedure you execute, not a wall you hit
 - [ ] You can state the complexity of anything you write, immediately and correctly
-- [ ] You can point at five algorithms inside the systems you use daily and explain why they're there
+
+---
+
+## NeetCode 150 count check
+
+All 150 problems appear above, each exactly once, as a checkbox ending in `(Easy)`, `(Medium)` or `(Hard)`.
+
+| NeetCode section | Count | Stage |
+|---|---:|---|
+| Arrays & Hashing | 9 | 1 (4) + 2 (5) |
+| Two Pointers | 5 | 3 |
+| Sliding Window | 6 | 3 |
+| Stack | 7 | 4 |
+| Binary Search | 7 | 5 |
+| Linked List | 11 | 6 |
+| Trees | 15 | 7 |
+| Heap / Priority Queue | 7 | 8 |
+| Tries | 3 | 9 |
+| Backtracking | 9 | 10 |
+| Graphs | 13 | 11 |
+| Advanced Graphs | 6 | 11 |
+| 1-D Dynamic Programming | 12 | 12 |
+| 2-D Dynamic Programming | 11 | 12 |
+| Greedy | 8 | 13 |
+| Intervals | 6 | 13 |
+| Math & Geometry | 8 | 13 |
+| Bit Manipulation | 7 | 13 |
+| **Total** | **150** | |
+
+Verify it mechanically from the repo root. This should print `150`:
+
+```
+grep -cE '^- \[[ xX]\] .*\((Easy|Medium|Hard)\)$' tracks/08-algorithms-and-dsa.md
+```
