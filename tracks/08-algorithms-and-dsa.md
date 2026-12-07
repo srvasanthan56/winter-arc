@@ -97,8 +97,8 @@ One box per stage. Tick it only when every box inside that stage is ticked.
 
 ### Read
 - [x] [Runestone ch. 2, "Algorithm Analysis"](https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/toctree.html) — §2.2 to §2.7 (What Is Algorithm Analysis, Big O Notation, the anagram example, Performance of Python Data Structures, Lists, Dictionaries)
-- [ ] Big-O, Big-Θ, Big-Ω. Say precisely what each means, and stop saying "Big-O" when you mean Θ
-- [ ] Best/average/worst case. Why "average case" needs a stated input distribution
+- [x] Big-O, Big-Θ, Big-Ω. Say precisely what each means, and stop saying "Big-O" when you mean Θ
+- [x] Best/average/worst case. Why "average case" needs a stated input distribution
 - [ ] **Space complexity and recursion stack space.** People forget this one. Read Runestone §4.6, "Stack Frames: Implementing Recursion", for this item only
 - [ ] **Amortized analysis** — aggregate, accounting, and potential methods. Read Erickson's lecture note [*Amortized Analysis*](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf) (it lives on the same site as the book; Runestone doesn't cover it). Be able to say why a dynamic array's append is O(1) amortized despite occasional O(n) resizes
 

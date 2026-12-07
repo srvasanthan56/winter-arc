@@ -110,3 +110,49 @@ $T(n) = 3 + 3n^2 + 2n + 1 = 3n^2 + 2n + 4$
 
 Therefore it could be dominant as $
 O(n^2)$
+
+*Time complexity is a function that takes the input size n and returns the number of steps, T(n). Big O, Ω and Θ describe how that function grows.*
+
+Each of the three terms describes the curve of the step count T(n) , 
+O (Big Oh) is a ceiling. The curve never goes above it.
+Ω (Big Omega) is a floor. The curve never goes below it.
+Θ (Big Theta) means both fences hug the curve, so the growth rate is exactly that.
+
+### Big O - Ceiling 
+
+Upper Bound
+
+Grows no faster than this , 
+We can tell that this algorithm will not exceed this time 
+
+
+### Big Omega - Floor
+
+Lower bound
+
+It takes at least this much , growing no slower
+We can tell that this algorithm will not go below this time 
+
+
+### Big Theta - Exact
+ Tight Bound
+
+Its both O and Omega 
+
+
+### Thinking in terms of Functions
+
+So always pick a scenario (best, worst, average) and count the steps. The ordinary function of n.
+Best case : T(n) = 1
+Worst case : T(n) = log N 
+
+2. Describe how that func grows 
+
+![](/assets/bigOhComplexity.png)
+
+What Θ is for
+
+Θ says the growth is exactly this: the ceiling and floor match. Use it when you want to be precise or when the algorithm has no gap:
+
+Merge sort is Θ(n log n) in every case, so you can say that directly.
+Iterating over an array once is Θ(n).
