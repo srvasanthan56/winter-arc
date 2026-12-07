@@ -30,6 +30,12 @@ def test4():
 ```
 
 `timeit.timeit(test1,number=1000)`
+pop(ø) is O(n) while
+
+pop()
+
+is O(1). because when we remove the first element all the elments should be shifted 
+When you remove the first element of a list, all the other elements of the list must be shifted forward.
 
 *Tuples* are very similar to lists in that they are heterogeneous sequences of data. The difference is that a tuple is immutable, like a string. A tuple cannot be changed.
 
@@ -45,6 +51,8 @@ List and Tuples belong to sequences, so they support basic indexing, splicing,
  *Dictionaries* are collections of associated pairs of items where each pair consists of a key and a value.
 
 -  Dictionaries are written as comma-delimited key:value pairs enclosed in curly braces. For example,
+
+he thing that is most important to notice right now is that the get item and set item operations on a dictionary are $O(1)$
 
 
 *String IS IMMUTABLE*

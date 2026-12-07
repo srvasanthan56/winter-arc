@@ -76,6 +76,16 @@ Weekend toys that are not capstones. If it grows a README and a failure writeup,
 belong under Track 10. Until then it lives here.
 
 <!-- add items below this line -->
+<!-- Spark local cluster block (2026-12-03). Promote when done: items tagged 09/3.3a -> new "Set 3.3a Spark hands-on basics" in Track 09 (before the RDD item); items tagged 06/4.3 -> Track 06 Set 4.3. -->
+- [ ] 2026-12-03 · spark · [09/3.3a] SparkSession in `local[*]` first, then point the same code at the Docker cluster
+- [ ] 2026-12-03 · spark · [09/3.3a] Read CSV, JSON and Parquet. Compare schema inference vs an explicit schema (cost + type surprises)
+- [ ] 2026-12-03 · spark · [09/3.3a] Write with `mode` (overwrite/append) and `partitionBy`. Inspect the output dir: one file per partition, `_SUCCESS`, what `coalesce(1)` costs you
+- [ ] 2026-12-03 · spark · [09/3.3a] Small-files rep: write ~10,000 tiny files, read them back, measure the penalty. Fix by compaction
+- [ ] 2026-12-03 · spark · [09/3.3a] Basic DataFrame ops (`select`/`filter`/`groupBy`/`agg`/`join`) plus `explain()` on a trivial query. Link to Track 09 Set 1.3 row-vs-column rep (Parquet is that rep)
+- [ ] 2026-12-03 · spark · [06/4.3] Compose cluster: 1 master + 3 workers, each worker capped with `cpus` and `SPARK_WORKER_CORES`/`MEMORY`. Check `.wslconfig` memory so the caps fit inside WSL2
+- [ ] 2026-12-03 · spark · [06/4.3] Shared storage rep: show a worker failing to read a file that exists only on the driver container. Fix with a shared volume or MinIO and write down why
+- [ ] 2026-12-03 · spark · [06/4.3] Scaling experiment: same job on `local[2]`, 1 worker x 2 cores, 3 workers x 2 cores. Predict first, then plot runtime vs total cores. Explain the flattening past physical cores using the Spark UI (shuffle, skew, driver overhead)
+- [ ] 2026-12-03 · spark · [06/4.3] Fault rep: `docker kill` a worker mid-job. Watch the Spark UI recompute lost partitions from lineage and finish correctly. Link to the RDD paper (Track 09 Set 3.3)
 
 ---
 
