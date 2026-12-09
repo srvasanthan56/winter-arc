@@ -156,3 +156,35 @@ What Θ is for
 
 Merge sort is Θ(n log n) in every case, so you can say that directly.
 Iterating over an array once is Θ(n).
+
+
+### Stacks
+
+Stacks are list, which inherits LIFO property and also has a special feature called *reversal* , where we start to insert the records and then we can remove all the items it will be exactly look like the reverse order of the items in which we enter
+
+Implementation of stack
+```
+class Stack:
+     def __init__(self):
+         self.items = []
+
+     def isEmpty(self):
+         return self.items == []
+
+     def push(self, item):
+         self.items.append(item)
+
+     def pop(self):
+         return self.items.pop()
+
+     def peek(self):
+         return self.items[len(self.items)-1]
+
+     def size(self):
+         return len(self.items)
+```
+
+Census UK Total Records - 117917681
+Census UK DPO Records - 190885
+Census UK EANS - 799196
+Census UK DPO EANS - 32289
