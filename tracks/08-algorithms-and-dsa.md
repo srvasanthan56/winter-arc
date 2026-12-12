@@ -99,7 +99,7 @@ One box per stage. Tick it only when every box inside that stage is ticked.
 - [x] [Runestone ch. 2, "Algorithm Analysis"](https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/toctree.html) — §2.2 to §2.7 (What Is Algorithm Analysis, Big O Notation, the anagram example, Performance of Python Data Structures, Lists, Dictionaries)
 - [x] Big-O, Big-Θ, Big-Ω. Say precisely what each means, and stop saying "Big-O" when you mean Θ
 - [x] Best/average/worst case. Why "average case" needs a stated input distribution
-- [ ] **Space complexity and recursion stack space.** People forget this one. Read Runestone §4.6, "Stack Frames: Implementing Recursion", for this item only
+- [x] **Space complexity and recursion stack space.** People forget this one. Read Runestone §4.6, "Stack Frames: Implementing Recursion", for this item only
 - [ ] **Amortized analysis** — aggregate, accounting, and potential methods. Read Erickson's lecture note [*Amortized Analysis*](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf) (it lives on the same site as the book; Runestone doesn't cover it). Be able to say why a dynamic array's append is O(1) amortized despite occasional O(n) resizes
 
 ### Build
@@ -169,10 +169,11 @@ One box per stage. Tick it only when every box inside that stage is ticked.
 > Linear structures with rules. The rule is the whole point.
 
 ### Read
-- [ ] [Runestone ch. 3, "Basic Data Structures"](https://runestone.academy/ns/books/published/pythonds3/BasicDS/toctree.html) — §3.2 to §3.12 (linear structures, stacks, balanced parentheses, infix/postfix, queues) and §3.15 to §3.18 (deques, palindrome checker). Skip the Hot Potato and Printing Tasks simulations (§3.13–3.14) unless you want the fun
+- [x] [Runestone ch. 3, "Basic Data Structures"](https://runestone.academy/ns/books/published/pythonds3/BasicDS/toctree.html) — stacks half: linear structures, stacks, balanced parentheses, infix/prefix/postfix (conversion + evaluation)
+- [ ] [Runestone ch. 3, "Basic Data Structures"](https://runestone.academy/ns/books/published/pythonds3/BasicDS/toctree.html) — queues half: queues (§3.12) and §3.15 to §3.18 (deques, palindrome checker). Skip the Hot Potato and Printing Tasks simulations (§3.13–3.14) unless you want the fun
 
 ### Build
-- [ ] **Rep:** stack in `work/08-dsa/stack.py`
+- [x] **Rep:** stack in `work/08-dsa/stack.py`
 - [ ] **Rep:** queue built from two stacks. State the amortized cost of `dequeue` and why
 - [ ] **Rep:** ring buffer (fixed-capacity circular queue). Get the full-vs-empty ambiguity right
 - [ ] **Check:** pass LeetCode "Implement Queue using Stacks"

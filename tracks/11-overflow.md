@@ -67,7 +67,8 @@ A CLI you tried, a blog you followed into a rabbit hole, Bluetooth for fun, a on
 script. If it becomes a habit, it probably belongs on Track 01 or 07 instead.
 
 <!-- add items below this line -->
-- [ ] 2026-10-23 · Reading database frameworks and sst blog from bit and bytes 
+- [x] 2026-10-23 · Reading database frameworks and sst blog from bit and bytes 
+- [x] 2026-12-12 · python · Learnt about tests and `pytest`, and how to write code with TDD (red → green → refactor)
 ---
 
 ## Side experiments
