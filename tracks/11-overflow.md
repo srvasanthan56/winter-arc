@@ -87,6 +87,9 @@ belong under Track 10. Until then it lives here.
 - [ ] 2026-12-03 · spark · [06/4.3] Shared storage rep: show a worker failing to read a file that exists only on the driver container. Fix with a shared volume or MinIO and write down why
 - [ ] 2026-12-03 · spark · [06/4.3] Scaling experiment: same job on `local[2]`, 1 worker x 2 cores, 3 workers x 2 cores. Predict first, then plot runtime vs total cores. Explain the flattening past physical cores using the Spark UI (shuffle, skew, driver overhead)
 - [ ] 2026-12-03 · spark · [06/4.3] Fault rep: `docker kill` a worker mid-job. Watch the Spark UI recompute lost partitions from lineage and finish correctly. Link to the RDD paper (Track 09 Set 3.3)
+- [ ] 2026-12-13 · spark · [06/4.3] Orchestrate the cluster properly in `compose.yaml`: healthcheck on master (UI port 8080), workers `depends_on: service_healthy`, worker count via `--scale` vs named services. Prove `docker compose down -v && up` rebuilds it identically, all workers registered in the master UI
+- [ ] 2026-12-13 · spark · [09/3.3a] Generate the dataset ON the cluster: `spark.range(N)` + random columns (include one deliberately skewed key, ~80% in one value) written as CSV to the shared volume. Expect many `part-*.csv`, not one file. Record rows, size on disk and write time
+- [ ] 2026-12-13 · spark · [09/3.3a] Merge to a single CSV file (`coalesce(1)`), measure the cost vs the partitioned write, and say why one file defeats the cluster. Then round trip: read the CSV back, write Parquet, compare size and scan time. Keep the skewed data for the Track 06 skew rep
 
 ---
 
@@ -96,3 +99,7 @@ You started something here and then realized it *is* Git / Postgres / Linux. Par
 pointer, then go do the actual set.
 
 <!-- add items below this line -->
+
+
+
+Namespace, docker compose , spark ui , jupyter 
