@@ -18,3 +18,33 @@ it fails ,
  -v "D:/docker-volumes:/test"`
  alpine ls -la /test
 
+1. Create and Run a Container
+docker create (creates a container )
+docker run 
+
+docker run (creates and starts container by default)
+
+2. 
+
+ ### Docker containers
+
+ includes everything needed to run an application: the code, runtime, libraries, environment variables, and system tools. Unlike virtual machines, containers share the host operating system’s kernel, which makes them more efficient and less resource-intensive.
+
+ #### Characteristics
+
+ -> Isolation  - 
+ COntainers run in isolated environments they have their own file system , processes and network interfaces 
+
+ -> Lightweight - 
+Containers are lightweight because they share host OS kernel instead of each with its own os like VM
+
+-> Portable -
+Can run entire application with any machine having its docker
+
+-> Consistent - 
+All run in consistent across all stages
+
+### Docker Compose
+With Compose, you can describe the entire application stack, including networking, storage, and multiple services, in a single file, making it easy to manage and orchestrate your containers.
+
+Instead of starting each container manually with the docker run command, Docker Compose automates the process using a simple YAML file, known as the docker-compose.yml file
