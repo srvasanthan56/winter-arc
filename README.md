@@ -13,10 +13,42 @@ pick up the next rep, put it down when you're done. The checkboxes are the whole
 
 ---
 
+## Every day: start here
+
+```bash
+python today.py          # where you left off, what to recall, what to do next
+python today.py quiz     # 15-minute recall quiz (5 cards)
+python today.py quiz 1   # bad day? one card still counts
+```
+
+40 minutes: 15 recall, 25 work on **one** thing, then tick what you can prove and commit.
+`today.py` reads git to know what you were doing, so the commit is the bookkeeping.
+Missed days cost nothing: the quiz never gives you more than 5 cards to catch up.
+
+<!-- STREAK:START -->
+### Streak: 1 day (best 4). Showed up 6 of the last 14 days
+
+| | Oct 12 | Oct 19 | Oct 26 | Nov 2 | Nov 9 | Nov 16 | Nov 23 | Nov 30 | Dec 7 | Dec 14 | Dec 21 | Dec 28 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Mon | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 🟧 | 🟧 | ⬜ | ⬜ | 🟩 |
+| Tue | ⬜ | ⬜ | 🟧 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 🟧 | ⬜ | 🟧 | ⬜ |
+| Wed | 🟧 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 🟧 | ⬜ | ⬜ | 🟦 |
+| Thu | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |   |
+| Fri | ⬜ | ⬜ | ⬜ | 🟧 | ⬜ | ⬜ | 🟧 | ⬜ | ⬜ | ⬜ | 🟧 |   |
+| Sat | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 🟩 |   |
+| Sun | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 🟧 | ⬜ | ⬜ | 🟧 | ⬜ | 🟩 |   |
+
+🟩 recall + work   🟦 recall only   🟧 work only   ⬜ nothing
+
+_Filled in by_ `python today.py`
+<!-- STREAK:END -->
+
+---
+
 ## Progress
 
 <!-- PROGRESS:START -->
-### Overall: 31 / 1693 reps complete — **1.8%**
+### Overall: 40 / 1694 reps complete — **2.4%**
 
 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
@@ -29,8 +61,8 @@ pick up the next rep, put it down when you're done. The checkboxes are the whole
 | 05 | [Networking](tracks/05-networking.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/111 | not started |
 | 06 | [Containers, Orchestration & Deployment](tracks/06-containers-and-deploy.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/113 | not started |
 | 07 | [Debugging & Observability](tracks/07-debugging-and-observability.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/96 | not started |
-| 08 | [Algorithms & Data Structures](tracks/08-algorithms-and-dsa.md) | `░░░░░░░░░░░░░░░░░░░░`   0.4% | 1/281 | in progress |
-| 09 | [Distributed Systems & Data Engineering](tracks/09-distributed-systems-and-data.md) | `█░░░░░░░░░░░░░░░░░░░`   4.8% | 9/188 | in progress |
+| 08 | [Algorithms & Data Structures](tracks/08-algorithms-and-dsa.md) | `░░░░░░░░░░░░░░░░░░░░`   2.5% | 7/282 | in progress |
+| 09 | [Distributed Systems & Data Engineering](tracks/09-distributed-systems-and-data.md) | `█░░░░░░░░░░░░░░░░░░░`   6.4% | 12/188 | in progress |
 | 10 | [Capstones](tracks/10-capstones.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/78 | not started |
 | 12 | [Web Engineering](tracks/12-web-engineering.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/195 | not started |
 
@@ -38,7 +70,7 @@ pick up the next rep, put it down when you're done. The checkboxes are the whole
 
 | # | Track | Progress | Done | Status |
 |---|-------|----------|------|--------|
-| 11 | [Overflow](tracks/11-overflow.md) | `░░░░░░░░░░░░░░░░░░░░`   0.0% | 0/2 | 2 open |
+| 11 | [Overflow](tracks/11-overflow.md) | `███░░░░░░░░░░░░░░░░░`  13.3% | 2/15 | 13 open |
 
 _Regenerate with_ `python progress.py`
 <!-- PROGRESS:END -->
@@ -211,6 +243,8 @@ winter-arc/
 ├── README.md              <- you are here: dashboard and training blocks
 ├── LOG.md                 <- weekly training log
 ├── RUNBOOK.md             <- your 3AM triage doc (built up in Track 07 Phase 4)
+├── today.py               <- run this first, every day
+├── recall/                <- deck.md (quiz cards) and history.csv (your grades), days.csv (tracker)
 ├── progress.py            <- reads the checkboxes, writes the table above
 ├── tracks/                <- the syllabus, one file per track
 │   ├── 01-linux-and-toolcraft.md

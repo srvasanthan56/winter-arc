@@ -109,7 +109,7 @@ One box per stage. Tick it only when every box inside that stage is ticked.
 
 ### Solve — Arrays & Hashing (first half, 4 of 9)
 - [ ] Contains Duplicate (Easy)
-- [ ] Valid Anagram (Easy)
+- [x] Valid Anagram (Easy)
 - [ ] Two Sum (Easy)
 - [ ] Group Anagrams (Medium)
 

@@ -63,11 +63,11 @@ that turns into vocabulary if you only read it. The reps are what make it stick.
 
 ### Set 1.3 — Ch. 3: Storage and Retrieval (the chapter that pays for the book)
 
-- [ ] Read Ch. 3
+- [x] Read Ch. 3
 - [x] **Log-structured storage**: append-only logs, hash indexes, **SSTables**, **LSM-trees**, memtables, compaction strategies (size-tiered vs leveled), Bloom filters in the read path
-- [ ] **B-trees**: pages, write-ahead log, and the comparison with LSM-trees — **write amplification vs read amplification**, compaction pauses, predictable latency
+- [x] **B-trees**: pages, write-ahead log, and the comparison with LSM-trees — **write amplification vs read amplification**, compaction pauses, predictable latency
 - [ ] **Rep:** you implemented an LSM-tree and a B+ tree in Track 08 Set 1.2. Benchmark them against each other: write-heavy workload, then read-heavy, then mixed. **Now you can defend "why RocksDB for this and Postgres for that" from measurement rather than blog posts**
-- [ ] OLTP vs OLAP. Data warehouses, star and snowflake schemas
+- [x] OLTP vs OLAP. Data warehouses, star and snowflake schemas
 - [ ] **Column-oriented storage**: why analytics wants columns, column compression (bitmap, run-length), vectorized processing, sort orders
 - [ ] **Rep:** load the same 50M-row dataset into Postgres (row store) and DuckDB or ClickHouse (column store). Run an analytical aggregate over 3 columns on both. The ratio will be 10–100x. Then run a single-row point lookup on both and watch it invert. Document in `notes/row-vs-column.md`
 - [ ] Materialized views and data cubes → connect to Track 03 Set 2.1

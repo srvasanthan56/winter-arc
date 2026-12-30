@@ -287,3 +287,9 @@ Track - concentric cirles
 3. and reading of that data of the sector 
 
 "So Sequential is Good"
+
+
+
+## B Trees
+
+B Tree indexes are 

@@ -157,6 +157,17 @@ What Θ is for
 Merge sort is Θ(n log n) in every case, so you can say that directly.
 Iterating over an array once is Θ(n).
 
+#### Summary
+Identifying whether worst, best, average case tells us T(n)
+Then which bound we put on that function , O (upper), Ω (lower) or Θ (both, tight).
+
+Why Big-O is common?
+For a Linear search , the best case is Θ(1), but O(1), O(n) or O(n²), since all are upper bounds and is correct
+and it tells you
+It won't grow faster than this
+
+"O(n)" is expected to mean the tightest upper bound you can give. Answering O(n²) for linear search is technically true but not useful.
+
 
 ### Stacks
 
